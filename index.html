@@ -23,7 +23,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            background-color: #f5f5f5;
+            background-color: #e8e8e8;
         }
 
         .header {
@@ -328,7 +328,7 @@
 <!-- RESULT PAGE -->
 <div id="resultPage" class="result-container">
     <div class="result-content">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Score Card" class="result-image" id="scoreCardImg" style="max-width: 1200px; width: 100%;">
+        <img src="https://raw.githubusercontent.com/Priyaa3456/neet-result-portal/main/scorecard.png" alt="NEET Score Card" class="result-image" style="max-width: 1200px; width: 100%;">
     </div>
 
     <footer>
@@ -362,13 +362,11 @@
         const password = document.getElementById('password').value.trim();
         const captchaInput = document.getElementById('captchaInput').value.trim();
 
-        // Validation: Accept any non-empty values
         if (appNumber === '' || password === '' || captchaInput === '') {
             alert('Please fill all fields');
             return;
         }
 
-        // Validate CAPTCHA (case sensitive)
         if (captchaInput !== currentCaptcha) {
             alert('Invalid CAPTCHA. Please try again.');
             document.getElementById('captchaInput').value = '';
@@ -376,12 +374,10 @@
             return;
         }
 
-        // Show result page with scorecard image
         document.getElementById('loginPage').style.display = 'none';
         document.getElementById('resultPage').style.display = 'block';
     });
 
-    // Initialize CAPTCHA
     refreshCaptcha();
 </script>
 
