@@ -78,11 +78,6 @@
             font-size: 12px;
         }
 
-        .header-logo img {
-            width: 80px;
-            margin-bottom: 5px;
-        }
-
         .login-form {
             background: white;
             padding: 40px;
@@ -221,23 +216,22 @@
             padding: 20px;
         }
 
-        .result-header {
+        .result-wrapper {
             background-color: white;
             padding: 20px;
+            border-radius: 5px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
         .result-buttons {
             display: flex;
-            gap: 10px;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-bottom: 20px;
         }
 
         .print-btn, .close-btn {
-            padding: 10px 20px;
+            padding: 10px 30px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
@@ -264,27 +258,32 @@
             opacity: 0.9;
         }
 
-        .result-content {
-            background-color: white;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        .result-image-container {
             text-align: center;
+            overflow-x: auto;
         }
 
-        .result-content img {
+        .result-image-container img {
             max-width: 100%;
             height: auto;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            display: block;
         }
 
         @media print {
             .result-buttons {
                 display: none;
             }
-            .result-header {
-                display: none;
+            body {
+                background-color: white;
+            }
+            .result-container {
+                background-color: white;
+                padding: 0;
+            }
+            .result-wrapper {
+                background-color: white;
+                padding: 0;
+                box-shadow: none;
             }
         }
 
@@ -369,19 +368,15 @@
 
 <!-- RESULT PAGE -->
 <div id="resultPage" class="result-container">
-    <div class="result-header">
-        <div>
-            <h2 style="margin-bottom: 5px;">NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026</h2>
-            <p style="color: #666;">Score Card</p>
-        </div>
+    <div class="result-wrapper">
         <div class="result-buttons">
             <button class="print-btn" onclick="window.print()">Print</button>
             <button class="close-btn" onclick="logout()">Close</button>
         </div>
-    </div>
-
-    <div class="result-content">
-        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWm5ybnJ2eoqOkpaanqKmqsrO0tba2uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWm5ydn5KjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="NEET Score Card" style="max-width: 100%; height: auto;">
+        
+        <div class="result-image-container">
+            <img src="https://via.placeholder.com/1200x1400?text=NEET+Score+Card" alt="NEET Score Card" style="max-width: 100%;">
+        </div>
     </div>
 
     <footer>
