@@ -231,113 +231,13 @@
             align-items: center;
         }
 
-        .result-header-left {
+        .result-buttons {
             display: flex;
-            gap: 30px;
-        }
-
-        .result-content {
-            background-color: white;
-            padding: 30px;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .result-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .result-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .result-label {
-            font-weight: 600;
-            color: #333;
-        }
-
-        .result-value {
-            color: #666;
-        }
-
-        .marks-section {
-            margin: 30px 0;
-        }
-
-        .marks-section h3 {
-            background-color: #f9f9f9;
-            padding: 10px;
-            margin-bottom: 15px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .marks-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .mark-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .cutoff-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        .cutoff-table th,
-        .cutoff-table td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
-        }
-
-        .cutoff-table th {
-            background-color: #f9f9f9;
-            font-weight: 600;
-        }
-
-        .photo-section {
-            text-align: center;
-        }
-
-        .photo-box {
-            width: 150px;
-            height: 150px;
-            border: 2px solid #ddd;
-            margin: 10px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f9f9f9;
-        }
-
-        .photo-box img {
-            max-width: 100%;
-            max-height: 100%;
-        }
-
-        .button-group-result {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 30px;
+            gap: 10px;
         }
 
         .print-btn, .close-btn {
-            padding: 10px 30px;
+            padding: 10px 20px;
             border: none;
             border-radius: 5px;
             cursor: pointer;
@@ -364,8 +264,26 @@
             opacity: 0.9;
         }
 
+        .result-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .result-content img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
         @media print {
-            .button-group-result {
+            .result-buttons {
+                display: none;
+            }
+            .result-header {
                 display: none;
             }
         }
@@ -452,212 +370,18 @@
 <!-- RESULT PAGE -->
 <div id="resultPage" class="result-container">
     <div class="result-header">
-        <div class="result-header-left">
-            <div class="logo" style="width: 80px; height: 80px;">🇮🇳</div>
-            <div>
-                <h1 style="margin-bottom: 5px;">Department of Higher Education</h1>
-                <p style="color: #666;">Ministry of Education | Government of India</p>
-            </div>
-            <div style="margin-left: auto; text-align: center;">
-                <h2>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026</h2>
-                <p>Score Card</p>
-            </div>
+        <div>
+            <h2 style="margin-bottom: 5px;">NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026</h2>
+            <p style="color: #666;">Score Card</p>
         </div>
-        <div style="text-align: center;">
-            <div style="background-color: #ff9800; width: 80px; height: 80px; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; color: white; font-weight: bold;">NTA</div>
-            <small>National Testing Agency</small>
-            <div style="background-color: #4CAF50; width: 80px; height: 80px; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin: 10px auto 5px; color: white; font-weight: bold;">NMC</div>
-            <small>National Medical Commission</small>
+        <div class="result-buttons">
+            <button class="print-btn" onclick="window.print()">Print</button>
+            <button class="close-btn" onclick="logout()">Close</button>
         </div>
     </div>
 
     <div class="result-content">
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-bottom: 30px;">
-            <!-- Left Column -->
-            <div>
-                <div class="result-item">
-                    <span class="result-label">Roll Number</span>
-                    <span class="result-value">2803208373</span>
-                </div>
-                <div class="result-item">
-                    <span class="result-label">Candidate's Name</span>
-                    <span class="result-value">ANNI PRIYA</span>
-                </div>
-                <div class="result-item">
-                    <span class="result-label">Mother's Name</span>
-                    <span class="result-value">SEEMA PANDEY</span>
-                </div>
-                <div class="result-item">
-                    <span class="result-label">Father's Name</span>
-                    <span class="result-value">SHRAM N PANDEY</span>
-                </div>
-                <div class="result-item">
-                    <span class="result-label">Person with benchmark disability</span>
-                    <span class="result-value">NO</span>
-                </div>
-            </div>
-
-            <!-- Middle Column -->
-            <div>
-                <div class="result-item">
-                    <span class="result-label">Application Number</span>
-                    <span class="result-value">20041076D40</span>
-                </div>
-                <div class="result-item">
-                    <span class="result-label">Date of Birth (DD/MM/YYYY)</span>
-                    <span class="result-value">07/10/2006</span>
-                </div>
-                <div class="result-item">
-                    <span class="result-label">Gender</span>
-                    <span class="result-value">Female</span>
-                </div>
-                <div class="result-item">
-                    <span class="result-label">Nationality</span>
-                    <span class="result-value">Indian</span>
-                </div>
-            </div>
-
-            <!-- Right Column (Photo) -->
-            <div class="photo-section">
-                <h3 style="margin-bottom: 15px; font-weight: 600;">Percentile obtained</h3>
-                <div style="margin-bottom: 20px;">
-                    <div class="result-item">
-                        <span class="result-label">Biology (Botany & Zoology)</span>
-                        <span class="result-value">04.788504</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Chemistry</span>
-                        <span class="result-value">87.875432</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Physics</span>
-                        <span class="result-value">91.987543</span>
-                    </div>
-                </div>
-                <div style="border: 2px solid #ddd; padding: 20px; text-align: center; background-color: #f9f9f9;">
-                    <div style="width: 120px; height: 150px; margin: 0 auto 10px; background-color: #e9ecef; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center;">
-                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cccccc' width='100' height='100'/%3E%3Ccircle cx='50' cy='35' r='15' fill='%23999999'/%3E%3Crect x='30' y='55' width='40' height='35' fill='%23999999'/%3E%3C/svg%3E" alt="Photo" style="width: 100%; height: 100%;">
-                    </div>
-                    <small style="color: #999;">Photo</small>
-                </div>
-            </div>
-        </div>
-
-        <hr style="margin: 30px 0;">
-
-        <!-- Marks Section -->
-        <div class="marks-section">
-            <h3>Total Marks & Percentile</h3>
-            <div class="result-item">
-                <span class="result-label">Total marks obtained (out of 720)</span>
-                <span class="result-value">595</span>
-            </div>
-            <div class="result-item">
-                <span class="result-label">Total marks obtained (out of 720) in words</span>
-                <span class="result-value">Five Hundred And Ninety Six</span>
-            </div>
-        </div>
-
-        <hr style="margin: 30px 0;">
-
-        <!-- Rank Section -->
-        <div class="marks-section">
-            <h3>All India Rank & Category</h3>
-            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;">
-                <div>
-                    <div class="result-item">
-                        <span class="result-label">All India Rank</span>
-                        <span class="result-value" style="font-weight: bold; font-size: 18px;">11057</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="result-item">
-                        <span class="result-label">Category</span>
-                        <span class="result-value">General</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="result-item">
-                        <span class="result-label">General Category Rank</span>
-                        <span class="result-value">8402</span>
-                    </div>
-                </div>
-            </div>
-            <div class="result-item" style="margin-top: 20px;">
-                <span class="result-label">PwBD</span>
-                <span class="result-value">NO</span>
-            </div>
-        </div>
-
-        <hr style="margin: 30px 0;">
-
-        <!-- Cutoff Table -->
-        <div class="marks-section">
-            <h3>Cut-off percentile and marks as per NMC/DCI/NCISM regulations</h3>
-            <table class="cutoff-table" style="width: 100%; margin-top: 20px;">
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th>Cut-off percentile</th>
-                        <th>Cut-off marks</th>
-                        <th>Number of candidates</th>
-                        <th>Category</th>
-                        <th>Cut-off percentile</th>
-                        <th>Cut-off marks</th>
-                        <th>Number of candidates</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>UR/EWS</td>
-                        <td>50th Percentile</td>
-                        <td></td>
-                        <td></td>
-                        <td>UR/EWS-PwBD</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>OBC</td>
-                        <td>40th Percentile</td>
-                        <td></td>
-                        <td></td>
-                        <td>OBC-PwBD</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>SC</td>
-                        <td>40th Percentile</td>
-                        <td></td>
-                        <td></td>
-                        <td>SC-PwBD</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>ST</td>
-                        <td>40th Percentile</td>
-                        <td></td>
-                        <td></td>
-                        <td>ST-PwBD</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p style="margin-top: 20px; font-size: 12px; color: #999;">DATE OF EXAM: 04 June, 2025</p>
-
-        <div class="button-group-result">
-            <button class="print-btn" onclick="window.print()">Print</button>
-            <button class="close-btn" onclick="logout()">Close</button>
-        </div>
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWm5ybnJ2eoqOkpaanqKmqsrO0tba2uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWm5ydn5KjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="NEET Score Card" style="max-width: 100%; height: auto;">
     </div>
 
     <footer>
