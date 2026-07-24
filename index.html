@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET UG 2026 - Score Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .header {
+            width: 100%;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: #1a472a;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .header-text h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .header-text p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .header-logo {
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .header-logo img {
+            width: 80px;
+            margin-bottom: 5px;
+        }
+
+        .login-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .login-form h2 {
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .captcha-group {
+            margin-bottom: 20px;
+        }
+
+        .captcha-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .captcha-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .captcha-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 2px;
+            min-width: 120px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .refresh-btn {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .captcha-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .login-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #218838;
+        }
+
+        .forgot-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Result Page Styles */
+        .result-container {
+            display: none;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .result-header {
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-header-left {
+            display: flex;
+            gap: 30px;
+        }
+
+        .result-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-value {
+            color: #666;
+        }
+
+        .marks-section {
+            margin: 30px 0;
+        }
+
+        .marks-section h3 {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .marks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .mark-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cutoff-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .cutoff-table th,
+        .cutoff-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .cutoff-table th {
+            background-color: #f9f9f9;
+            font-weight: 600;
+        }
+
+        .photo-section {
+            text-align: center;
+        }
+
+        .photo-box {
+            width: 150px;
+            height: 150px;
+            border: 2px solid #ddd;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f9f9;
+        }
+
+        .photo-box img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .button-group-result {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .print-btn, .close-btn {
+            padding: 10px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .print-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .print-btn:hover {
+            opacity: 0.9;
+        }
+
+        .close-btn {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .close-btn:hover {
+            opacity: 0.9;
+        }
+
+        @media print {
+            .button-group-result {
+                display: none;
+            }
+        }
+
+        footer {
+            background-color: #1a3a52;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-container">
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">🇮🇳</div>
+            <div class="header-text">
+                <h1>Department of Higher Education</h1>
+                <p>Ministry of Education | Government of India</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-logo">
+                <div style="background-color: #ff9800; width: 60px; height: 60px; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;"><strong>NTA</strong></div>
+                <small>National Testing Agency</small>
+            </div>
+            <div class="header-logo">
+                <div style="background-color: #4CAF50; width: 60px; height: 60px; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px;"><strong>NMC</strong></div>
+                <small>National Medical Commission</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-form">
+        <h2>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026<br>Score Card</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="appNumber">Application Number :</label>
+                <input type="text" id="appNumber" name="appNumber" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password :</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="captcha-group">
+                <label>Enter CAPTCHA (case sensitive) :</label>
+                <div class="captcha-box">
+                    <div class="captcha-text" id="captchaText">vxkUm9</div>
+                    <button type="button" class="refresh-btn" onclick="refreshCaptcha()">🔄</button>
+                </div>
+                <input type="text" id="captchaInput" class="captcha-input" placeholder="Enter CAPTCHA" required>
+            </div>
+
+            <div class="form-group" style="text-align: center; color: #999; font-size: 12px;">
+                <label>CAPTCHA :</label>
+                <div style="display: flex; justify-content: center; gap: 10px;">
+                    <span id="captchaText2">vxkUm9</span>
+                    <button type="button" onclick="refreshCaptcha()" style="background: none; border: none; cursor: pointer; font-size: 16px;">🔄</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="login-btn">LOGIN</button>
+            </div>
+
+            <div class="forgot-link">
+                <a href="#">Forgot Password ?</a>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        This site is designed and hosted by NIC PEP Division. The contents are provided by NTA. For any further information, please contact NTA.
+    </footer>
+</div>
+
+<!-- RESULT PAGE -->
+<div id="resultPage" class="result-container">
+    <div class="result-header">
+        <div class="result-header-left">
+            <div class="logo" style="width: 80px; height: 80px;">🇮🇳</div>
+            <div>
+                <h1 style="margin-bottom: 5px;">Department of Higher Education</h1>
+                <p style="color: #666;">Ministry of Education | Government of India</p>
+            </div>
+            <div style="margin-left: auto; text-align: center;">
+                <h2>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026</h2>
+                <p>Score Card</p>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            <div style="background-color: #ff9800; width: 80px; height: 80px; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; color: white; font-weight: bold;">NTA</div>
+            <small>National Testing Agency</small>
+            <div style="background-color: #4CAF50; width: 80px; height: 80px; border-radius: 5px; display: flex; align-items: center; justify-content: center; margin: 10px auto 5px; color: white; font-weight: bold;">NMC</div>
+            <small>National Medical Commission</small>
+        </div>
+    </div>
+
+    <div class="result-content">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-bottom: 30px;">
+            <!-- Left Column -->
+            <div>
+                <div class="result-item">
+                    <span class="result-label">Roll Number</span>
+                    <span class="result-value">2803208373</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Candidate's Name</span>
+                    <span class="result-value">ANNI PRIYA</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Mother's Name</span>
+                    <span class="result-value">SEEMA PANDEY</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Father's Name</span>
+                    <span class="result-value">SHRAM N PANDEY</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Person with benchmark disability</span>
+                    <span class="result-value">NO</span>
+                </div>
+            </div>
+
+            <!-- Middle Column -->
+            <div>
+                <div class="result-item">
+                    <span class="result-label">Application Number</span>
+                    <span class="result-value">20041076D40</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Date of Birth (DD/MM/YYYY)</span>
+                    <span class="result-value">07/10/2006</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Gender</span>
+                    <span class="result-value">Female</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Nationality</span>
+                    <span class="result-value">Indian</span>
+                </div>
+            </div>
+
+            <!-- Right Column (Photo) -->
+            <div class="photo-section">
+                <h3 style="margin-bottom: 15px; font-weight: 600;">Percentile obtained</h3>
+                <div style="margin-bottom: 20px;">
+                    <div class="result-item">
+                        <span class="result-label">Biology (Botany & Zoology)</span>
+                        <span class="result-value">04.788504</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Chemistry</span>
+                        <span class="result-value">87.875432</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Physics</span>
+                        <span class="result-value">91.987543</span>
+                    </div>
+                </div>
+                <div style="border: 2px solid #ddd; padding: 20px; text-align: center; background-color: #f9f9f9;">
+                    <div style="width: 120px; height: 150px; margin: 0 auto 10px; background-color: #e9ecef; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center;">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23cccccc' width='100' height='100'/%3E%3Ccircle cx='50' cy='35' r='15' fill='%23999999'/%3E%3Crect x='30' y='55' width='40' height='35' fill='%23999999'/%3E%3C/svg%3E" alt="Photo" style="width: 100%; height: 100%;">
+                    </div>
+                    <small style="color: #999;">Photo</small>
+                </div>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <!-- Marks Section -->
+        <div class="marks-section">
+            <h3>Total Marks & Percentile</h3>
+            <div class="result-item">
+                <span class="result-label">Total marks obtained (out of 720)</span>
+                <span class="result-value">595</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Total marks obtained (out of 720) in words</span>
+                <span class="result-value">Five Hundred And Ninety Six</span>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <!-- Rank Section -->
+        <div class="marks-section">
+            <h3>All India Rank & Category</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;">
+                <div>
+                    <div class="result-item">
+                        <span class="result-label">All India Rank</span>
+                        <span class="result-value" style="font-weight: bold; font-size: 18px;">11057</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="result-item">
+                        <span class="result-label">Category</span>
+                        <span class="result-value">General</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="result-item">
+                        <span class="result-label">General Category Rank</span>
+                        <span class="result-value">8402</span>
+                    </div>
+                </div>
+            </div>
+            <div class="result-item" style="margin-top: 20px;">
+                <span class="result-label">PwBD</span>
+                <span class="result-value">NO</span>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <!-- Cutoff Table -->
+        <div class="marks-section">
+            <h3>Cut-off percentile and marks as per NMC/DCI/NCISM regulations</h3>
+            <table class="cutoff-table" style="width: 100%; margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Cut-off percentile</th>
+                        <th>Cut-off marks</th>
+                        <th>Number of candidates</th>
+                        <th>Category</th>
+                        <th>Cut-off percentile</th>
+                        <th>Cut-off marks</th>
+                        <th>Number of candidates</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>UR/EWS</td>
+                        <td>50th Percentile</td>
+                        <td></td>
+                        <td></td>
+                        <td>UR/EWS-PwBD</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>OBC</td>
+                        <td>40th Percentile</td>
+                        <td></td>
+                        <td></td>
+                        <td>OBC-PwBD</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>SC</td>
+                        <td>40th Percentile</td>
+                        <td></td>
+                        <td></td>
+                        <td>SC-PwBD</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>ST</td>
+                        <td>40th Percentile</td>
+                        <td></td>
+                        <td></td>
+                        <td>ST-PwBD</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="margin-top: 20px; font-size: 12px; color: #999;">DATE OF EXAM: 04 June, 2025</p>
+
+        <div class="button-group-result">
+            <button class="print-btn" onclick="window.print()">Print</button>
+            <button class="close-btn" onclick="logout()">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        This site is designed and hosted by NIC PEP Division. The contents are provided by NTA. For any further information, please contact NTA.
+    </footer>
+</div>
+
+<script>
+    function generateCaptcha() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+        let captcha = '';
+        for (let i = 0; i < 6; i++) {
+            captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return captcha;
+    }
+
+    let currentCaptcha = generateCaptcha();
+
+    function refreshCaptcha() {
+        currentCaptcha = generateCaptcha();
+        document.getElementById('captchaText').textContent = currentCaptcha;
+        document.getElementById('captchaText2').textContent = currentCaptcha;
+        document.getElementById('captchaInput').value = '';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const appNumber = document.getElementById('appNumber').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const captchaInput = document.getElementById('captchaInput').value.trim();
+
+        // Validation: Accept any non-empty values
+        if (appNumber === '' || password === '' || captchaInput === '') {
+            alert('Please fill all fields');
+            return;
+        }
+
+        // Validate CAPTCHA (case sensitive)
+        if (captchaInput !== currentCaptcha) {
+            alert('Invalid CAPTCHA. Please try again.');
+            document.getElementById('captchaInput').value = '';
+            refreshCaptcha();
+            return;
+        }
+
+        // Show result page
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('resultPage').style.display = 'block';
+    });
+
+    function logout() {
+        document.getElementById('loginPage').style.display = 'flex';
+        document.getElementById('resultPage').style.display = 'none';
+        document.getElementById('loginForm').reset();
+        refreshCaptcha();
+    }
+
+    // Initialize CAPTCHA
+    refreshCaptcha();
+</script>
+
+</body>
+</html>
