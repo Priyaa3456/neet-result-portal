@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Arial', sans-serif;
-            background-color: #f0f0f0;
+            background-color: #f5f5f5;
         }
 
         /* Login Page Styles */
@@ -22,8 +22,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            background-color: #f0f0f0;
+            justify-content: flex-start;
+            background-color: #f5f5f5;
         }
 
         .header {
@@ -34,7 +34,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 40px;
+            margin-bottom: 0;
         }
 
         .header-left {
@@ -78,13 +78,23 @@
             font-size: 12px;
         }
 
+        .login-form-container {
+            width: 100%;
+            background-color: #e8e8e8;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
         .login-form {
             background: white;
             padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             width: 100%;
             max-width: 500px;
+            height: fit-content;
         }
 
         .login-form h2 {
@@ -103,6 +113,7 @@
             margin-bottom: 8px;
             color: #333;
             font-weight: 500;
+            font-size: 14px;
         }
 
         .form-group input[type="text"],
@@ -110,7 +121,7 @@
             width: 100%;
             padding: 12px;
             border: 1px solid #ddd;
-            border-radius: 5px;
+            border-radius: 3px;
             font-size: 14px;
             transition: border-color 0.3s;
         }
@@ -131,6 +142,7 @@
             margin-bottom: 8px;
             color: #333;
             font-weight: 500;
+            font-size: 14px;
         }
 
         .captcha-box {
@@ -144,7 +156,7 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 10px 15px;
-            border-radius: 5px;
+            border-radius: 3px;
             font-weight: bold;
             font-size: 18px;
             letter-spacing: 2px;
@@ -155,9 +167,9 @@
 
         .refresh-btn {
             background-color: #f0f0f0;
-            border: none;
+            border: 1px solid #ddd;
             padding: 8px 12px;
-            border-radius: 5px;
+            border-radius: 3px;
             cursor: pointer;
             font-size: 16px;
         }
@@ -166,7 +178,7 @@
             width: 100%;
             padding: 12px;
             border: 1px solid #ddd;
-            border-radius: 5px;
+            border-radius: 3px;
             font-size: 14px;
         }
 
@@ -182,7 +194,7 @@
             color: white;
             border: none;
             padding: 12px 40px;
-            border-radius: 5px;
+            border-radius: 3px;
             font-size: 16px;
             cursor: pointer;
             font-weight: bold;
@@ -202,6 +214,7 @@
             color: #667eea;
             text-decoration: none;
             font-weight: 500;
+            font-size: 14px;
         }
 
         .forgot-link a:hover {
@@ -212,79 +225,23 @@
         .result-container {
             display: none;
             min-height: 100vh;
-            background-color: #f0f0f0;
+            background-color: #f5f5f5;
             padding: 20px;
         }
 
-        .result-wrapper {
+        .result-content {
             background-color: white;
             padding: 20px;
             border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .result-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: flex-end;
-            margin-bottom: 20px;
-        }
-
-        .print-btn, .close-btn {
-            padding: 10px 30px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-            transition: opacity 0.3s;
-        }
-
-        .print-btn {
-            background-color: #dc3545;
-            color: white;
-        }
-
-        .print-btn:hover {
-            opacity: 0.9;
-        }
-
-        .close-btn {
-            background-color: #17a2b8;
-            color: white;
-        }
-
-        .close-btn:hover {
-            opacity: 0.9;
-        }
-
-        .result-image-container {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
             text-align: center;
-            overflow-x: auto;
         }
 
-        .result-image-container img {
+        .result-image {
             max-width: 100%;
             height: auto;
             display: block;
-        }
-
-        @media print {
-            .result-buttons {
-                display: none;
-            }
-            body {
-                background-color: white;
-            }
-            .result-container {
-                background-color: white;
-                padding: 0;
-            }
-            .result-wrapper {
-                background-color: white;
-                padding: 0;
-                box-shadow: none;
-            }
+            margin: 0 auto;
         }
 
         footer {
@@ -321,44 +278,46 @@
         </div>
     </div>
 
-    <div class="login-form">
-        <h2>NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) – 2026<br>Score Card</h2>
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="appNumber">Application Number :</label>
-                <input type="text" id="appNumber" name="appNumber" required>
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password :</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-
-            <div class="captcha-group">
-                <label>Enter CAPTCHA (case sensitive) :</label>
-                <div class="captcha-box">
-                    <div class="captcha-text" id="captchaText">vxkUm9</div>
-                    <button type="button" class="refresh-btn" onclick="refreshCaptcha()">🔄</button>
+    <div class="login-form-container">
+        <div class="login-form">
+            <h2>View Result</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="appNumber">Application Number :</label>
+                    <input type="text" id="appNumber" name="appNumber" required>
                 </div>
-                <input type="text" id="captchaInput" class="captcha-input" placeholder="Enter CAPTCHA" required>
-            </div>
 
-            <div class="form-group" style="text-align: center; color: #999; font-size: 12px;">
-                <label>CAPTCHA :</label>
-                <div style="display: flex; justify-content: center; gap: 10px;">
-                    <span id="captchaText2">vxkUm9</span>
-                    <button type="button" onclick="refreshCaptcha()" style="background: none; border: none; cursor: pointer; font-size: 16px;">🔄</button>
+                <div class="form-group">
+                    <label for="password">Password :</label>
+                    <input type="password" id="password" name="password" required>
                 </div>
-            </div>
 
-            <div class="button-group">
-                <button type="submit" class="login-btn">LOGIN</button>
-            </div>
+                <div class="captcha-group">
+                    <label>Enter CAPTCHA (case sensitive) :</label>
+                    <div class="captcha-box">
+                        <div class="captcha-text" id="captchaText">vxkUm9</div>
+                        <button type="button" class="refresh-btn" onclick="refreshCaptcha()">🔄</button>
+                    </div>
+                    <input type="text" id="captchaInput" class="captcha-input" placeholder="Enter CAPTCHA" required>
+                </div>
 
-            <div class="forgot-link">
-                <a href="#">Forgot Password ?</a>
-            </div>
-        </form>
+                <div class="form-group" style="text-align: center; color: #999; font-size: 12px;">
+                    <label>CAPTCHA :</label>
+                    <div style="display: flex; justify-content: center; gap: 10px;">
+                        <span id="captchaText2">vxkUm9</span>
+                        <button type="button" onclick="refreshCaptcha()" style="background: none; border: none; cursor: pointer; font-size: 16px;">🔄</button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="login-btn">LOGIN</button>
+                </div>
+
+                <div class="forgot-link">
+                    <a href="#">Forgot Password ?</a>
+                </div>
+            </form>
+        </div>
     </div>
 
     <footer>
@@ -368,15 +327,8 @@
 
 <!-- RESULT PAGE -->
 <div id="resultPage" class="result-container">
-    <div class="result-wrapper">
-        <div class="result-buttons">
-            <button class="print-btn" onclick="window.print()">Print</button>
-            <button class="close-btn" onclick="logout()">Close</button>
-        </div>
-        
-        <div class="result-image-container">
-            <img src="https://via.placeholder.com/1200x1400?text=NEET+Score+Card" alt="NEET Score Card" style="max-width: 100%;">
-        </div>
+    <div class="result-content">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Score Card" class="result-image" id="scoreCardImg" style="max-width: 1200px; width: 100%;">
     </div>
 
     <footer>
@@ -424,17 +376,10 @@
             return;
         }
 
-        // Show result page
+        // Show result page with scorecard image
         document.getElementById('loginPage').style.display = 'none';
         document.getElementById('resultPage').style.display = 'block';
     });
-
-    function logout() {
-        document.getElementById('loginPage').style.display = 'flex';
-        document.getElementById('resultPage').style.display = 'none';
-        document.getElementById('loginForm').reset();
-        refreshCaptcha();
-    }
 
     // Initialize CAPTCHA
     refreshCaptcha();
